@@ -49,6 +49,36 @@
     </dependencies>
 
     <build>
+        <pluginManagement>
+            <plugins>
+                <!--
+                    Formatting of the Java sources with the Eclipse formatter and the profile
+                    eclipse-formatter.xml. Not part of the build: "mvn -N spotless:apply" formats the project
+                    and "mvn -N spotless:check" checks it, from the directory of this pom, where the path of
+                    the profile starts. The hook .githooks/pre-commit applies it to the files of a commit.
+                    The version of Eclipse is fixed so that every machine formats the same way; it needs
+                    Maven to run on Java 17 or newer.
+                -->
+                <plugin>
+                    <groupId>com.diffplug.spotless</groupId>
+                    <artifactId>spotless-maven-plugin</artifactId>
+                    <version>3.12.0</version>
+                    <configuration>
+                        <java>
+                            <includes>
+                                <include>src/main/java/**/*.java</include>
+                                <include>src/test/java/**/*.java</include>
+                            </includes>
+                            <eclipse>
+                                <version>4.41</version>
+                                <file>${maven.multiModuleProjectDirectory}/eclipse-formatter.xml</file>
+                            </eclipse>
+                        </java>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

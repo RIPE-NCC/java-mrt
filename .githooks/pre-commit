@@ -1,0 +1,50 @@
+#!/bin/sh
+# Formats the Java files of a commit the way the project formats them (eclipse-formatter.xml, applied by Spotless;
+# see the pluginManagement of pom.xml) and stages the result, so that what is committed is formatted.
+#
+# Git does not use this hook until the clone is told to:
+#
+#     git config core.hooksPath .githooks
+#
+# Takes about a second. Maven runs offline, so the formatter has to be in the local repository: run
+# "mvn -N spotless:check" once with a network. "git commit --no-verify" skips the hook.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+
+# One file per line; a path of this project has no line break in it.
+IFS='
+'
+staged="$(git diff --cached --name-only --diff-filter=ACMR -- '*.java')"
+if [ -z "$staged" ]; then
+    exit 0
+fi
+
+# The formatter works on the files, not on what is staged, and its result is staged as a whole.
+# shellcheck disable=SC2086
+partly="$(git diff --name-only -- $staged)"
+if [ -n "$partly" ]; then
+    {
+        echo "pre-commit: these files have changes that are not staged, so they cannot be formatted for this commit:"
+        echo "$partly" | sed 's/^/    /'
+        echo "Stage them completely, or put the rest aside with: git stash --keep-index"
+    } >&2
+    exit 1
+fi
+
+# Spotless takes the files as regular expressions that match their absolute paths.
+patterns=""
+for file in $staged; do
+    patterns="${patterns:+$patterns,}.*/$(printf '%s' "$file" | sed 's/[.$]/\\&/g')"
+done
+
+if ! mvn -o -q -N spotless:apply "-DspotlessFiles=$patterns"; then
+    {
+        echo "pre-commit: the formatter failed, nothing is committed. If Maven could not find the plugin, run"
+        echo "\"mvn -N spotless:check\" once with a network. Maven has to run on Java 17 or newer."
+    } >&2
+    exit 1
+fi
+
+# shellcheck disable=SC2086
+git add -- $staged

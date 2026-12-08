@@ -44,13 +44,15 @@ public class KeepAlive extends MRTRecord {
     @Override
     public String toString() {
         return String.format("KEEP_ALIVE|%d|%s|%s",
-   				getTime(), MRTConstants.ipAddressString(peerIp, false), peerAs);
-   	}
+                getTime(), MRTConstants.ipAddressString(peerIp, false), peerAs);
+    }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
         final KeepAlive keepAlive = (KeepAlive) o;
         return getTime() == keepAlive.getTime() &&
                 Objects.equals(peerAs, keepAlive.peerAs) &&

@@ -29,4 +29,3 @@ public class ASConfedSet extends AS {
         return this.asList;
     }
 }
-

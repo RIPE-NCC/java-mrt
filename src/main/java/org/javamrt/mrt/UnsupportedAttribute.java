@@ -21,12 +21,15 @@ public class UnsupportedAttribute implements Attribute {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
 
         UnsupportedAttribute that = (UnsupportedAttribute) o;
 
-        if (type != that.type) return false;
+        if (type != that.type)
+            return false;
         return Arrays.equals(buffer, that.buffer);
     }
 

@@ -1,0 +1,7 @@
+# Commits that "git blame" should look through: they change the format of the code and nothing else. GitLab can
+# leave them out in its blame view, and Git does once a clone is told to:
+#
+#     git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Reformat the Java sources
+dadc1796432638ded12da649c698c096a06754e6

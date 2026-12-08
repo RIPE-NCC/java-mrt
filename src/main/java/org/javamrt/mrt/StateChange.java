@@ -8,8 +8,8 @@ package org.javamrt.mrt;
 import java.net.InetAddress;
 
 public class StateChange
-  extends MRTRecord
-{
+        extends
+            MRTRecord {
 
     public StateChange(
             long time,
@@ -18,65 +18,57 @@ public class StateChange
             int old_state,
             int new_state,
             String updateStr,
-            byte[] header, byte[] record)
-    {
+            byte[] header, byte[] record) {
         super(header, record);
-      // route_btoa.System_err_println("State Change");
-      this.time = time;
-      this.gatewayIP = gatewayIP;
-      this.gatewayAS = gatewayAS;
-      this.old_state = old_state;
-      this.new_state = new_state;
-      this.updateStr = updateStr;
+        // route_btoa.System_err_println("State Change");
+        this.time = time;
+        this.gatewayIP = gatewayIP;
+        this.gatewayAS = gatewayAS;
+        this.old_state = old_state;
+        this.new_state = new_state;
+        this.updateStr = updateStr;
     }
 
     private long time;
-    public long  getTime()
-    {
-	return this.time;
+    public long getTime() {
+        return this.time;
     }
 
     private InetAddress gatewayIP;
 
-    public InetAddress getPeer()
-    {
+    public InetAddress getPeer() {
         return this.gatewayIP;
     }
 
     @Deprecated
-    public InetAddress 	getPeerIP()
-    {
-	return this.gatewayIP;
+    public InetAddress getPeerIP() {
+        return this.gatewayIP;
     }
 
     private AS gatewayAS;
-    public AS  getPeerAS()
-    {
-	return this.gatewayAS;
+    public AS getPeerAS() {
+        return this.gatewayAS;
     }
 
     private int old_state;
-    public int 	getOldState()
-    {
-	return this.old_state;
+    public int getOldState() {
+        return this.old_state;
     }
 
     private int new_state;
-    public int 	getNewState()
-    {
-	return this.new_state;
+    public int getNewState() {
+        return this.new_state;
     }
 
     private String updateStr = "";
 
-    public String toString()
-    {
- 	return String.format("%s|%d|STATE|%s|%s|%d|%d",
-                 this.updateStr,
-			     this.time,
-			     MRTConstants.ipAddressString(gatewayIP, false),
-			     this.gatewayAS.toString(),
-			     this.old_state,
-			     this.new_state);
+    public String toString() {
+        return String.format("%s|%d|STATE|%s|%s|%d|%d",
+                this.updateStr,
+                this.time,
+                MRTConstants.ipAddressString(gatewayIP, false),
+                this.gatewayAS.toString(),
+                this.old_state,
+                this.new_state);
     }
 }

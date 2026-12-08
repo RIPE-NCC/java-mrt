@@ -15,39 +15,38 @@ import java.net.InetAddress;
  * @author paag
  */
 public class TableDumpv2
-  extends TableDump
+        extends
+            TableDump
 
 {
-  protected TableDumpv2(int           view,
-	      int           sequence,
-	      Prefix        prefix,
-	      long          origTime,
-	      InetAddress   peer,
-	      AS            peerAs,
-	      Attributes    attributes,
-		  byte[] header,
-		  byte[] body)
-  {
-    super(view,
-	  sequence,
-	  prefix,
-	  origTime,
-	  peer,
-	  peerAs,
-	  attributes,
-	  header,
-	  body);
-    this.type = "TABLE_DUMP2";
-  }
+    protected TableDumpv2(int view,
+            int sequence,
+            Prefix prefix,
+            long origTime,
+            InetAddress peer,
+            AS peerAs,
+            Attributes attributes,
+            byte[] header,
+            byte[] body) {
+        super(view,
+                sequence,
+                prefix,
+                origTime,
+                peer,
+                peerAs,
+                attributes,
+                header,
+                body);
+        this.type = "TABLE_DUMP2";
+    }
 
-  TableDumpv2 (byte[]cabecera, byte[]record,int subtype)
-		    throws Exception {
-	  super(cabecera, record, subtype);
-	  this.type = "TABLE_DUMP2";
-  }
+    TableDumpv2(byte[] cabecera, byte[] record, int subtype)
+            throws Exception {
+        super(cabecera, record, subtype);
+        this.type = "TABLE_DUMP2";
+    }
 
-  public TableDumpv2 toTableDumpv2() {
-	  return this;
-  }
+    public TableDumpv2 toTableDumpv2() {
+        return this;
+    }
 }
-

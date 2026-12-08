@@ -18,7 +18,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-
 /**
  * ASPath is a linked list of elements which are either <br>
  * AS, ASSet or ASConfedSet
@@ -101,7 +100,6 @@ public class ASPath implements Attribute {
         decode(buffer, asSize);
     }
 
-
     private void decode(byte[] buffer, int asSize) throws Exception {
         this.path = new LinkedList<AS>();
         int offset = 0;
@@ -130,7 +128,7 @@ public class ASPath implements Attribute {
                     RecordAccess.dump(buffer);
                     throw new Exception(
                             String.format("Unknown ASPATH Segment Type = %d Len = %d",
-                                          segment.bType(), segment.bLen())
+                                    segment.bType(), segment.bLen())
                     );
             }
             offset += segment.bLen();

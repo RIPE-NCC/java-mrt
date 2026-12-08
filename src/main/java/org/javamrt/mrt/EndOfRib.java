@@ -9,7 +9,8 @@ public class EndOfRib extends Bgp4Update {
         super(header, record, peerIP, peerAS, null, updateStr);
     }
 
-    public EndOfRib(byte[] header, byte[] record, InetAddress peerIP, AS peerAS, Attributes updateAttr, String updateStr) {
+    public EndOfRib(byte[] header, byte[] record, InetAddress peerIP, AS peerAS, Attributes updateAttr,
+            String updateStr) {
         super(header, record, peerIP, peerAS, null, updateAttr, updateStr);
     }
 

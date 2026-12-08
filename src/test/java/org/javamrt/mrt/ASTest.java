@@ -20,21 +20,21 @@ public class ASTest {
 
     @Test
     public void should_create_AS_from_2_bytes() {
-        assertEquals(0L, new AS(new byte[]{0,0}).getASN());
-        assertEquals(5L, new AS(new byte[]{0,5}).getASN());
-        assertEquals(255L, new AS(new byte[]{0,-1}).getASN());
-        assertEquals(256L, new AS(new byte[]{1,0}).getASN());
-        assertEquals(0xffffL, new AS(new byte[]{-1,-1}).getASN());
-        assertEquals(0x8990L, new AS(new byte[]{(byte)0x89,(byte)0x90}).getASN());
+        assertEquals(0L, new AS(new byte[]{0, 0}).getASN());
+        assertEquals(5L, new AS(new byte[]{0, 5}).getASN());
+        assertEquals(255L, new AS(new byte[]{0, -1}).getASN());
+        assertEquals(256L, new AS(new byte[]{1, 0}).getASN());
+        assertEquals(0xffffL, new AS(new byte[]{-1, -1}).getASN());
+        assertEquals(0x8990L, new AS(new byte[]{(byte) 0x89, (byte) 0x90}).getASN());
     }
 
     @Test
     public void should_create_AS_from_4_bytes() {
-        assertEquals(0L, new AS(new byte[]{0,0,0,0}).getASN());
-        assertEquals(5L, new AS(new byte[]{0,0,0,5}).getASN());
-        assertEquals(65535L, new AS(new byte[]{0,0,-1,-1}).getASN());
-        assertEquals(65536L, new AS(new byte[]{0,1,0,0}).getASN());
-        assertEquals(0xFFFFFFFFL, new AS(new byte[]{-1,-1,-1,-1}).getASN());
+        assertEquals(0L, new AS(new byte[]{0, 0, 0, 0}).getASN());
+        assertEquals(5L, new AS(new byte[]{0, 0, 0, 5}).getASN());
+        assertEquals(65535L, new AS(new byte[]{0, 0, -1, -1}).getASN());
+        assertEquals(65536L, new AS(new byte[]{0, 1, 0, 0}).getASN());
+        assertEquals(0xFFFFFFFFL, new AS(new byte[]{-1, -1, -1, -1}).getASN());
     }
 
     @Test

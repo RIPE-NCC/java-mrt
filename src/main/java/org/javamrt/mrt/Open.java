@@ -11,8 +11,8 @@ import org.javamrt.utils.Debug;
 import java.net.InetAddress;
 
 public class Open
-  extends MRTRecord
-{
+        extends
+            MRTRecord {
     protected InetAddress peerIP = null;
     protected AS peerAS = new AS(0);
     protected long bgpId;
@@ -24,17 +24,16 @@ public class Open
         this.bgpId = bgpId;
     }
 
-      Open (byte[]header, byte[]record)
-  {
-    super (header, record);
+    Open(byte[] header, byte[] record) {
+        super(header, record);
 
-    if (Debug.compileDebug) {
-    	Debug.println("Open message");
-    	Debug.dump(header);
-    	Debug.dump(record);
+        if (Debug.compileDebug) {
+            Debug.println("Open message");
+            Debug.dump(header);
+            Debug.dump(record);
+        }
+
     }
-
-  }
 
     public AS getPeerAS() {
         return this.peerAS;
@@ -42,7 +41,9 @@ public class Open
     public InetAddress getPeer() {
         return this.peerIP;
     }
-    public long getBgpId(){return this.bgpId;}
+    public long getBgpId() {
+        return this.bgpId;
+    }
 
     public String toString() {
         String peerString = MRTConstants.ipAddressString(this.peerIP, false);

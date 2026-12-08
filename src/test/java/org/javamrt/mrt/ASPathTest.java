@@ -15,7 +15,6 @@ import java.util.List;
 
 public class ASPathTest {
 
-
     // BGP4MP|1519047444|A|2001:478:124::146|25152|2405:6e00::/32|25152 6939 2299530082 133612 {18291} {18291}|IGP|2001:478:124::176|0|0||NAG|65512 10.247.255.147|
     private String as4update =
             "WorTFAAQAAQAAACQAABiQAAAMW4AAAACIAEEeAEkAAAAAAAAAAABRiABBHgBJAAAAAAAAAAAAXH/////////////////////AGQCAAAATYAOGgACARAgAQR4ASQAAAAAAAAAAAF2ACAkBW4AQAEBAEACHgIEAABiQAAAGxuJEAtiAAIJ7AEBAABHcwEBAABHc8AHCAAA/+gK9/+T";
@@ -29,7 +28,6 @@ public class ASPathTest {
     // BGP4MP|1517836325|A|195.66.224.133|22822|45.127.115.0/24|22822 54825 40138|IGP|195.66.224.133|0|0||NAG||
     private String as2Update =
             "WnhYJQAQAAEAAABgWSYxbgAAAAHDQuCFw0Lh8f////////////////////8AUAIAAAAdQAEBAEACCAIDWSbWKZzKQAMEw0LghYAEBAAAAAAXLX9wGGfEJxhnxCYYZ8QkGGfEJRgtf3IYLX9z";
-
 
     @Test
     public void testShouldCreateAsPathFromAs4Update() {
@@ -67,13 +65,13 @@ public class ASPathTest {
         testParseAsPath("(22822 54825) 40138", new ASSet(Arrays.asList(new AS(22822), new AS(54825))), new AS(40138));
         testParseAsPath("22822 (54825 40138)", new AS(22822), new ASSet(Arrays.asList(new AS(54825), new AS(40138))));
         testParseAsPath("1 (2 3) [4 5]",
-                        new AS(1),
-                        new ASSet(Arrays.asList(new AS(2), new AS(3))),
-                        new ASConfedSequence(new LinkedList<>(Arrays.asList(new AS(4), new AS(5)))));
+                new AS(1),
+                new ASSet(Arrays.asList(new AS(2), new AS(3))),
+                new ASConfedSequence(new LinkedList<>(Arrays.asList(new AS(4), new AS(5)))));
         testParseAsPath("1 (2 3) {4 5}",
-                        new AS(1),
-                        new ASSet(Arrays.asList(new AS(2), new AS(3))),
-                        new ASConfedSet(new LinkedList<>(Arrays.asList(new AS(4), new AS(5)))));
+                new AS(1),
+                new ASSet(Arrays.asList(new AS(2), new AS(3))),
+                new ASConfedSet(new LinkedList<>(Arrays.asList(new AS(4), new AS(5)))));
     }
 
     @Test
@@ -87,7 +85,7 @@ public class ASPathTest {
         Assert.assertEquals(new ASPath(Arrays.asList(as1, as1, as1)).getOriginating(), as1);
         Assert.assertEquals(new ASPath(Arrays.asList(new ASSet(Arrays.asList(as1, as2)), as3)).getOriginating(), as3);
         Assert.assertEquals(new ASPath(Arrays.asList(as1, new ASSet(Arrays.asList(as2, as3)))).getOriginating(),
-                            new ASSet(Arrays.asList(as2, as3)));
+                new ASSet(Arrays.asList(as2, as3)));
     }
 
     @Test
@@ -100,9 +98,9 @@ public class ASPathTest {
         Assert.assertEquals(new ASPath(Arrays.asList(as1, as2, as3)).getTransiting(), Arrays.asList(as1, as2));
         Assert.assertEquals(new ASPath(Arrays.asList(as1, as1, as1)).getTransiting(), Arrays.asList(as1, as1));
         Assert.assertEquals(new ASPath(Arrays.asList(new ASSet(Arrays.asList(as1, as2)), as3)).getTransiting(),
-                            Collections.singletonList(new ASSet(Arrays.asList(as1, as2))));
+                Collections.singletonList(new ASSet(Arrays.asList(as1, as2))));
         Assert.assertEquals(new ASPath(Arrays.asList(as1, new ASSet(Arrays.asList(as2, as3)))).getTransiting(),
-                            Collections.singletonList(as1));
+                Collections.singletonList(as1));
     }
 
     private static void testParseAsPath(final String input, final AS... expected) {

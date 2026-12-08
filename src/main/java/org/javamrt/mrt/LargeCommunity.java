@@ -15,14 +15,14 @@ public class LargeCommunity {
 
     LargeCommunity(byte[] buffer) {
         globalAdministrator = RecordAccess.getU32(buffer, 0);
-        localData1          = RecordAccess.getU32(buffer, 4);
-        localData2          = RecordAccess.getU32(buffer, 8);
+        localData1 = RecordAccess.getU32(buffer, 4);
+        localData2 = RecordAccess.getU32(buffer, 8);
     }
 
     public String toString() {
         return String.format("%d:%d:%d", globalAdministrator,
-                                         localData1,
-                                         localData2);
+                localData1,
+                localData2);
     }
 
     public long getGlobalAdministrator() {
@@ -45,8 +45,8 @@ public class LargeCommunity {
         if (o.getClass() == this.getClass()) {
             LargeCommunity lo = (LargeCommunity) o;
             return (lo.globalAdministrator == this.globalAdministrator
-                 && lo.localData1 == this.localData1
-                 && lo.localData2 == this.localData1);
+                    && lo.localData1 == this.localData1
+                    && lo.localData2 == this.localData1);
         }
         return false;
     }

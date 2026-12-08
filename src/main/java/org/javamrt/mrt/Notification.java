@@ -9,38 +9,37 @@ package org.javamrt.mrt;
 import java.net.InetAddress;
 
 public class Notification
-  extends MRTRecord
-{
-  protected InetAddress peerIP = null;
-  protected AS peerAS = new AS(0);
+        extends
+            MRTRecord {
+    protected InetAddress peerIP = null;
+    protected AS peerAS = new AS(0);
 
-  public Notification (byte[]header, byte[]record)
-  {
-    super(header, record);
-  }
+    public Notification(byte[] header, byte[] record) {
+        super(header, record);
+    }
 
-  public Notification(byte[] header, byte[] record, InetAddress peerIP, AS peerAS) {
-    super(header, record);
-    this.peerIP = peerIP;
-    this.peerAS = peerAS;
-  }
+    public Notification(byte[] header, byte[] record, InetAddress peerIP, AS peerAS) {
+        super(header, record);
+        this.peerIP = peerIP;
+        this.peerAS = peerAS;
+    }
 
-  public AS getPeerAS() {
-    return this.peerAS;
-  }
-  public InetAddress getPeer() {
-    return this.peerIP;
-  }
+    public AS getPeerAS() {
+        return this.peerAS;
+    }
+    public InetAddress getPeer() {
+        return this.peerIP;
+    }
 
-  public String toString() {
-    String peerString = MRTConstants.ipAddressString(this.peerIP, false);
+    public String toString() {
+        String peerString = MRTConstants.ipAddressString(this.peerIP, false);
 
-    StringBuilder result = new StringBuilder("NOTIFICATION").append('|')
-            .append(getTime()).append('|')
-            // this comes from MRTRecord
-            .append(peerString).append('|')
-            .append(this.peerAS);
+        StringBuilder result = new StringBuilder("NOTIFICATION").append('|')
+                .append(getTime()).append('|')
+                // this comes from MRTRecord
+                .append(peerString).append('|')
+                .append(this.peerAS);
 
-    return result.toString();
-  }
+        return result.toString();
+    }
 }
